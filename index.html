@@ -7,8 +7,7 @@
     
     <!-- Estilos -->
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous">
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
     <!-- ou use este para PNG -->
     <link rel="icon" href="img/SENAI-AI 1.png" type="image/png">
 </head>
@@ -16,12 +15,16 @@
     <main>
         <div class="sidebar"></div>
         <section class="chat">
-            <img src="img/SENAI-AI 1.png" alt="Jarvis">
+            <img class="jarvis-logo" src="img/SENAI-AI 1.png" alt="Jarvis">
             <h1>SENAI GPT</h1>
+
+            <div id="chat-history" class="chat-history">
+                <!-- Conversation history will appear here -->
+            </div>
 
             <div class="pergunta">
                 <input type="text" name="prompt" id="prompt" placeholder="Pergunte algo...">
-                <button id="capture"><i class="fas fa-microphone"></i></button>
+                <button id="capture"><i class="fa-solid fa-paper-plane" style="color: rgb(255, 255, 255);"></i></button>
             </div>
 
             <img src="/img/senai_logo.png" alt="Logo do SENAI contendo a sigla da instituição">

@@ -17,6 +17,11 @@ main{
     height: 100vh;
 }
 
+.jarvis-logo {
+    width: 80px;
+    height: auto;
+    margin-bottom: 40px 0 0 0;
+}
 .sidebar{
     width: 60px;
     background-color: #dd203c;
@@ -32,9 +37,9 @@ main{
 }
 
 h1{
-    font-size: 96px;
+    font-size: 60px;
     font-weight: bold;
-    margin: 40px 0;
+    margin: 20px 0;
 }
 
 .pergunta{
@@ -76,4 +81,114 @@ body.dark-mode input{
     width: 60px;
     height: 60px;
     margin: 20px;
+}
+
+.chat-history {
+    width: 70%;
+    max-width: 80%;
+    height: 40vh;
+    min-height: 200px;
+    max-height: 400px;
+    overflow-y: auto;
+    margin: 15px 0;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background-color: #f9f9f9;
+}
+
+body.dark-mode .chat-history {
+    background-color: #2a2a2a;
+    border-color: #555;
+    color: #ffffff;
+}
+
+.message {
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.user-message {
+    background-color: #e3f2fd;
+    border-left: 4px solid #2196f3;
+    margin-left: 20px;
+}
+
+.bot-message {
+    background-color: #f3e5f5;
+    border-left: 4px solid #dd203c;
+    margin-right: 20px;
+}
+
+body.dark-mode .user-message {
+    background-color: #1e3a5f;
+    border-left-color: #64b5f6;
+}
+
+body.dark-mode .bot-message {
+    background-color: #4a2c4a;
+    border-left-color: #ff4d6d;
+}
+
+.message-header {
+    font-weight: bold;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.user-message .message-header {
+    color: #1976d2;
+}
+
+.bot-message .message-header {
+    color: #dd203c;
+}
+
+body.dark-mode .user-message .message-header {
+    color: #64b5f6;
+}
+
+body.dark-mode .bot-message .message-header {
+    color: #ff4d6d;
+}
+
+.message-content {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Scrollbar styling */
+.chat-history::-webkit-scrollbar {
+    width: 8px;
+}
+
+.chat-history::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.chat-history::-webkit-scrollbar-thumb {
+    background: #dd203c;
+    border-radius: 4px;
+}
+
+body.dark-mode .chat-history::-webkit-scrollbar-track {
+    background: #555;
+}
+
+body.dark-mode .chat-history::-webkit-scrollbar-thumb {
+    background: #ff4d6d;
+}
+
+.processing-text {
+    text-align: center;
+    font-style: italic;
+    color: #666;
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+body.dark-mode .processing-text {
+    color: #aaa;
 }
