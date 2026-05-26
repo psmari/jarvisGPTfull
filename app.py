@@ -1,6 +1,6 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
-import openai
+from openai import OpenAI
 import os
 from dotenv import load_dotenv
 
@@ -10,8 +10,8 @@ load_dotenv()
 app = Flask(__name__)
 CORS(app)  # Enable CORS for all routes
 
-# Configure OpenAI
-openai.api_key = os.getenv('OPENAI_API_KEY')
+# Configure OpenAI client
+client = OpenAI(api_key=os.getenv('OPENAI_API_KEY'))
 
 @app.route('/')
 def home():
@@ -40,46 +40,49 @@ def chat():
             return jsonify({
                 "error": "Message cannot be empty"
             }), 400
-        
-        # Call OpenAI API
-        response = openai.ChatCompletion.create(
-            model="gpt-3.5-turbo",
-            messages=[
-                {
-                    "role": "system",
-                    "content": "Jarvis é um chatbot pontual e muito simpático que ajuda as pessoas"
-                },
-                {
-                    "role": "user",
-                    "content": user_message
-                }
-            ],
-            temperature=0.2,
-            max_tokens=500
-        )
-        
+    
+        previous_response_id = data.get('previous_response_id')
+
+        # Call OpenAI Responses API
+        params = {
+            "prompt": {
+                "id": "pmpt_6a0ca83d1b1c8195be5020dd46fdac54016ab19b2fd401ad",
+                "version": "1"
+            },
+            "input": user_message
+        }
+
+        if previous_response_id:
+            params["previous_response_id"] = previous_response_id
+
+        response = client.responses.create(**params)
+
         # Extract the AI response
-        ai_response = response.choices[0].message.content
-        
+        ai_response = response.output_text
+
         return jsonify({
             "response": ai_response,
+            "response_id": response.id,
             "status": "success"
         })
         
-    except openai.error.AuthenticationError:
-        return jsonify({
-            "error": "Erro de autenticação com a API OpenAI"
-        }), 401
-        
-    except openai.error.RateLimitError:
-        return jsonify({
-            "error": "Limite de requisições excedido. Tente novamente em alguns minutos."
-        }), 429
-        
-    except openai.error.APIError as e:
-        return jsonify({
-            "error": f"Erro na API OpenAI: {str(e)}"
-        }), 500
+    except Exception as openai_error:
+        # Handle OpenAI specific errors
+        if "authentication" in str(openai_error).lower():
+            return jsonify({
+                "error": "Erro de autenticação com a API OpenAI"
+            }), 401
+        elif "rate limit" in str(openai_error).lower():
+            return jsonify({
+                "error": "Limite de requisições excedido. Tente novamente em alguns minutos."
+            }), 429
+        elif "api" in str(openai_error).lower():
+            return jsonify({
+                "error": f"Erro na API OpenAI: {str(openai_error)}"
+            }), 500
+        else:
+            # Re-raise if it's not an OpenAI error
+            raise openai_error
         
     except Exception as e:
         return jsonify({

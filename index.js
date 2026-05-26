@@ -1,7 +1,7 @@
 // Speech recognition removed - text-only messaging
 
 // Backend API configuration
-const API_BASE_URL = 'http://localhost:3001';
+const API_BASE_URL = 'http://localhost:5000';
 
 document.addEventListener('DOMContentLoaded', function () {
     const toggleButton = document.getElementById('toggle-mode');    
@@ -33,7 +33,8 @@ const ConsultarOpenAI = (pergunta) => {
 
     // Configurar o corpo da requisição
     const body = JSON.stringify({
-        message: pergunta
+        message: pergunta,
+        previous_response_id: previousResponseId
     });
 
     // Configurar as opções da requisição
@@ -55,6 +56,7 @@ const ConsultarOpenAI = (pergunta) => {
     })
     .then(result => {
         if (result.response) {
+            previousResponseId = result.response_id;
             ExibirResposta(result.response);
         } else {
             ExibirResposta("Erro: Resposta inválida do servidor.");
@@ -72,6 +74,7 @@ const ConsultarOpenAI = (pergunta) => {
 // Array para armazenar o histórico da conversa
 let conversationHistory = [];
 let processingElement = null;
+let previousResponseId = null;
 
 const AdicionarMensagem = (tipo, conteudo) => {
     const chatHistory = document.getElementById('chat-history');
